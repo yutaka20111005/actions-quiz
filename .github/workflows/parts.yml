@@ -1,0 +1,45 @@
+name: Parts
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: あいさつする相手
+        required: true
+        default: World
+
+permissions:
+  contents: read
+
+env:
+  GREETING: こんにちは
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      today: ${{ steps.date.outputs.today }}
+    steps:
+      - name: 日付を次のジョブに渡す
+        id: date
+        run: echo "today=$(date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+  greet:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: 変数と入力を使う
+        env:
+          NAME: ${{ inputs.name }}
+          TODAY: ${{ needs.prepare.outputs.today }}
+        run: echo "$GREETING、$NAME。今日は $TODAY です。"
+
+      - name: シークレットが登録済みか調べる
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "登録済みです。値はこう表示されます: $MY_SECRET"
+          else
+            echo "MY_SECRET はまだ登録されていません"
+          fi
