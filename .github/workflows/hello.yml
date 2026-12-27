@@ -1,0 +1,21 @@
+name: Hello
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions: read
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: あいさつを表示する
+        run: echo "Hello, GitHub Actions!"
+
+      - name: 実行環境を調べる
+        run: |
+          echo "ブランチ： $GITHUB_REF_NAME"
+          echo "イベント： $GITHUB_EVENT_NAME"
+          python3 --version
+          ls -la
