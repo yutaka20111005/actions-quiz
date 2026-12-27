@@ -4,7 +4,8 @@ on:
   push:
   workflow_dispatch:
 
-permissions: read
+permissions:
+  contents: read
 
 jobs:
   hello:
