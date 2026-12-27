@@ -12,8 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: あいさつを表示する
-#        run: echo "Hello, GitHub Actions!"
-        run: exit 1
+        run: echo "Hello, GitHub Actions!"
 
       - name: 実行環境を調べる
         run: |
